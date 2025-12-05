@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-config
+  namespace: sipreb-test
+data:
+  # Microservices API URLs
+  API_TENANT_URL: "http://tenant-service:5001/api/v1"
+  API_AUTH_URL: "http://auth-service:5002/api/v1"
+  API_PATRIMONIO_URL: "http://patrimonio-service:5003/api/v1"
+  API_CONFIG_URL: "http://config-service:5004/api/v1"
+  API_MOVEMENTS_URL: "http://movements-service:5005/api/v1"
+  API_INVENTORY_URL: "http://inventory-service:5006/api/v1"
+  API_MAINTENANCE_URL: "http://maintenance-service:5007/api/v1"
+  API_REPORTS_URL: "http://reports-service:5008/api/v1"
+  API_NOTIFICATIONS_URL: "http://notifications-service:5009/api/v1"
+  
+  # Environment
+  ENVIRONMENT: "test"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: frontend-secrets
+  namespace: sipreb-test
+type: Opaque

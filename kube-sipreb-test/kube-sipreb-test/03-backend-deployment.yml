@@ -1,0 +1,310 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: patrimonio-backend
+  namespace: sipreb-test
+  labels:
+    app: patrimonio-backend
+    tier: backend
+    microservice: patrimonio
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: patrimonio-backend
+  template:
+    metadata:
+      labels:
+        app: patrimonio-backend
+        tier: backend
+        microservice: patrimonio
+    spec:
+      containers:
+      - name: patrimonio-service
+        image: williams31/vg-ms-patrimonioservice:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 5003
+          name: http
+          protocol: TCP
+        
+        # Environment variables from ConfigMap and Secret
+        envFrom:
+        - configMapRef:
+            name: backend-config
+        - secretRef:
+            name: backend-secrets
+        
+        # Resources
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "200m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tenant-backend
+  namespace: sipreb-test
+  labels:
+    app: tenant-backend
+    tier: backend
+    microservice: tenant
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tenant-backend
+  template:
+    metadata:
+      labels:
+        app: tenant-backend
+        tier: backend
+        microservice: tenant
+    spec:
+      containers:
+      - name: tenant-service
+        image: erikson1999/vg-ms-tenantmanagmentservice:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 5001
+          name: http
+          protocol: TCP
+        
+        envFrom:
+        - configMapRef:
+            name: backend-config
+        - secretRef:
+            name: backend-secrets
+        
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "200m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-backend
+  namespace: sipreb-test
+  labels:
+    app: auth-backend
+    tier: backend
+    microservice: auth
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: auth-backend
+  template:
+    metadata:
+      labels:
+        app: auth-backend
+        tier: backend
+        microservice: auth
+    spec:
+      containers:
+      - name: auth-service
+        image: henrylunazco/henry-lunazco-auth-service:v1.0
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 5002
+          name: http
+          protocol: TCP
+        
+        envFrom:
+        - configMapRef:
+            name: backend-config
+        - secretRef:
+            name: backend-secrets
+        
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "200m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: config-backend
+  namespace: sipreb-test
+  labels:
+    app: config-backend
+    tier: backend
+    microservice: config
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: config-backend
+  template:
+    metadata:
+      labels:
+        app: config-backend
+        tier: backend
+        microservice: config
+    spec:
+      containers:
+      - name: config-service
+        image: angie14/configurationservice:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 5004
+          name: http
+          protocol: TCP
+        
+        envFrom:
+        - configMapRef:
+            name: backend-config
+        - secretRef:
+            name: backend-secrets
+        
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "200m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: movements-backend
+  namespace: sipreb-test
+  labels:
+    app: movements-backend
+    tier: backend
+    microservice: movements
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: movements-backend
+  template:
+    metadata:
+      labels:
+        app: movements-backend
+        tier: backend
+        microservice: movements
+    spec:
+      containers:
+      - name: movements-service
+        image: angie14/vg-ms-movementservice:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 5005
+          name: http
+          protocol: TCP
+        
+        envFrom:
+        - configMapRef:
+            name: backend-config
+        - secretRef:
+            name: backend-secrets
+        
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "200m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inventory-backend
+  namespace: sipreb-test
+  labels:
+    app: inventory-backend
+    tier: backend
+    microservice: inventory
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: inventory-backend
+  template:
+    metadata:
+      labels:
+        app: inventory-backend
+        tier: backend
+        microservice: inventory
+    spec:
+      containers:
+      - name: inventory-service
+        image: hilaryvivanco/vg-ms-inventarioservice:1.0
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 5006
+          name: http
+          protocol: TCP
+        
+        envFrom:
+        - configMapRef:
+            name: backend-config
+        - secretRef:
+            name: backend-secrets
+        
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "200m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: maintenance-backend
+  namespace: sipreb-test
+  labels:
+    app: maintenance-backend
+    tier: backend
+    microservice: maintenance
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: maintenance-backend
+  template:
+    metadata:
+      labels:
+        app: maintenance-backend
+        tier: backend
+        microservice: maintenance
+    spec:
+      containers:
+      - name: maintenance-service
+        image: henrylunazco/vg-ms-maintenance-service:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 5007
+          name: http
+          protocol: TCP
+        
+        envFrom:
+        - configMapRef:
+            name: backend-config
+        - secretRef:
+            name: backend-secrets
+        
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "200m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+

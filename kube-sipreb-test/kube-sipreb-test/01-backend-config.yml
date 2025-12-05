@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: sipreb-test
+data:
+  
+  
+  # Application Configuration
+  PORT: "5003"
+  NODE_ENV: "production"
+  API_VERSION: "v1"
+  
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: backend-secrets
+  namespace: sipreb-test
+type: Opaque
+
